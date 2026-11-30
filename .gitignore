@@ -1,0 +1,22 @@
+# Pi Agent 本地配置与会话
+.pi-agent/
+.agent/
+agent/
+
+# 插件安装产物（node_modules）
+**/node_modules/
+**/.pi/npm/node_modules/
+**/.pi/npm/package-lock.json
+**/.pi/npm/package.json
+**/.pi/npm/.gitignore
+
+# macOS
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+
+# 临时文件
+*.tmp
+*.log
