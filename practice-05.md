@@ -69,6 +69,69 @@ A阶段结束：Pi 已读到启动命令 river-731
          → 模型回答"缺少命令"或重新读文件
 ```
 
+## C. 子模块功能与依赖关系分析
+
+### 各子模块功能
+
+| 子包 | 名称 | 功能 |
+|------|------|------|
+| `coding-agent` | pi-coding-agent | CLI 入口，提供 read/bash/edit/write 工具和会话管理 |
+| `agent` | pi-agent-core | 通用 Agent 循环：状态管理、工具调用循环、附件支持 |
+| `ai` | pi-ai | 统一 LLM API：模型发现、provider 配置、流式请求 |
+| `tui` | pi-tui | 终端 UI 库：差分渲染、文本界面 |
+| `codemode` | pi-codemode | 沙箱 JavaScript 执行环境 |
+| `mcp` | pi-mcp | Model Context Protocol 客户端 |
+| `schema` | pi-schema | JSON Schema 验证 |
+| `telemetry` | pi-telemetry | 遥测数据契约 |
+| `chord` | chord | 跨进程对象运行时 |
+| `durable` | pi-durable | 持久化会话/任务运行时 |
+| `env` | pi-env | 远程执行环境（SSH daemon） |
+| `evals` | pi-evals | 评估工具 |
+
+### 依赖关系图
+
+```
+coding-agent (CLI 入口)
+ ├── agent-core (Agent 循环)
+ │    ├── ai (LLM 请求)
+ │    │    ├── schema (JSON Schema)
+ │    │    └── telemetry (遥测)
+ │    └── schema
+ ├── tui (终端界面)
+ ├── codemode (沙箱执行)
+ ├── mcp (MCP 客户端)
+ └── ai (LLM 请求)
+```
+
+### 关键依赖链
+
+**用户输入 → 模型回复的核心链路：**
+```
+coding-agent (interactive-mode.ts)
+  → agent-core (agent.ts: Agent.prompt)
+    → ai (streamFunction)
+      → 远端模型 (DeepSeek/Anthropic/OpenAI)
+```
+
+**工具调用循环：**
+```
+agent-core 收到模型返回的 toolCall
+  → coding-agent 执行 read/edit/write
+  → 结果加入上下文
+  → agent-core 再次请求 ai
+  → ai 再次请求模型
+```
+
+### 分层架构
+
+| 层级 | 模块 | 职责 |
+|------|------|------|
+| 入口层 | coding-agent | CLI 命令、TUI 交互、工具定义 |
+| 核心层 | agent-core | Agent 循环、状态管理、工具调度 |
+| 模型层 | ai | LLM 统一接口、provider 适配、流式 |
+| 基础设施 | schema, telemetry, tui, mcp | 验证、遥测、界面、协议 |
+| 扩展层 | codemode, chord, durable, env | 沙箱、运行时、持久化、远程环境 |
+
 ## 结论
 
 - 恢复旧会话时，Pi 从会话文件加载完整历史，模型能看到之前读到的文件内容
