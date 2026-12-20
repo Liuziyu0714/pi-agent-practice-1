@@ -3,7 +3,9 @@
 ## 基线信息
 
 - 小组仓库：https://github.com/astudytissue/pi-hunnu-2026
-- 基线分支：`feat/session-files-zhoujiahao`
+- 课程版基线提交号：`df1a6d8c83d5458003103b7a5dc6cb9b3d966fa2`（main 分支，2026-11-14）
+- 基线分支：`main`（原版 Pi）
+- 功能分支：`feat/session-files-zhoujiahao`
 - 课程版 Pi 版本：1.5.2
 
 ## 任务一：现状分析
