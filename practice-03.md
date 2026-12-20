@@ -34,6 +34,8 @@ npm install --ignore-scripts
 - 结果：成功，8 vulnerabilities (1 moderate, 5 high, 2 critical)
 - `--ignore-scripts` 跳过 postinstall/prepare，不影响后续 build
 
+![npm install 成功](screenshots/p03/02-npm-install.png)
+
 ## 任务五：本地编译
 
 ```bash
@@ -43,6 +45,10 @@ npm run build
 - 结果：成功，退出码 0
 - 构建产物：`packages/coding-agent/dist/cli.js`（169 bytes 入口）+ `dist/bundle/`（84 files, 9.4 MiB）
 - 版本验证：`node packages/coding-agent/dist/cli.js --version` → `1.5.2`
+
+![npm run build 成功](screenshots/p03/03-npm-build.png)
+
+![版本号 1.5.2](screenshots/p03/04-version-1.5.2.png)
 
 ## 任务六：启动本地源码版本并完成会话
 
@@ -69,6 +75,8 @@ fatal: fetch-pack: invalid index-pack output
 ```
 多次重试均失败，仓库无法完整下载。
 
+![git clone 卡住](screenshots/p03/01-git-clone-error.png)
+
 **2. 问题原因**
 
 GitHub 服务器在国内网络环境下连接不稳定，HTTP/2 协议在长连接传输大仓库时容易被中间网络设备重置。仓库包含完整源码和历史提交，数据量较大。
@@ -82,7 +90,7 @@ GitHub 服务器在国内网络环境下连接不稳定，HTTP/2 协议在长连
 
 **4. 验证结果**
 
-解压后执行 `ls .pi/extensions/session-files.ts` 确认源码完整，`npm run build` 成功执行 11 个子包编译。
+解压后执行 `ls .pi/extensions/session-files.ts` 确认源码完整。
 
 ---
 
@@ -126,9 +134,13 @@ source ~/.zshrc
 pi --list-models   # 验证模型列表出现
 ```
 
+![环境变量已写入 ~/.zshrc](screenshots/p03/05-env-config.png)
+
 **4. 验证结果**
 
 `pi --list-models` 输出 `deepseek-flash` 和 `deepseek-v4-pro`，启动 Pi 后底部状态栏正常显示模型名。
+
+![Pi 正常启动](screenshots/p03/06-pi-running.png)
 
 ---
 
